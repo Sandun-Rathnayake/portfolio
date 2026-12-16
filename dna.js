@@ -262,7 +262,8 @@
         hx = q.x; hy = q.y; hz = q.z; hp = q.persp;
       }
       const d = Math.abs(p.u - 0.5);
-      if (d < gap && M < 0.05) { const b = 1 - d / gap, f = b * b * 60; hx += Math.cos(p.ph) * f; hy += Math.sin(p.ph) * f; }
+      // the break at the centre: its scattered particles drift back into the strands gently as you start to scroll
+      if (d < gap) { const b = 1 - d / gap, f = b * b * 60 * (1 - ease(M / 0.3)); hx += Math.cos(p.ph) * f; hy += Math.sin(p.ph) * f; }
       const front = (hz / radius + 1) / 2;
       p.tw = 0.6 + 0.4 * Math.sin(t * 3.4 + p.ph);
       p.taper = Math.max(0, Math.min(1, Math.sin(Math.PI * p.u) * 2.4));
