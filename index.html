@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandun Rathnayake: full-stack engineer for web and mobile apps</title>
+<meta name="description" content="Full-stack engineer in Piliyandala, Sri Lanka, building Java EE and REST APIs, React Native and Android apps, and WriteScan, an OCR and AI document app. Open to remote work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sandun Rathnayake: full-stack engineer for web and mobile apps">
+<meta property="og:description" content="Full-stack engineer in Piliyandala, Sri Lanka, building Java EE APIs and React Native apps. Open to remote work.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<!-- <link rel="canonical" href="https://[the domain, once Sandun has one]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<!-- page CSS: only what sits inside a visual, one --p-h per card group -->
+<style>
+
+  /* WriteScan: one phone on the lit ground, cut by the frame's foot */
+  #writescan .frame--split { --ratio: 80%; }
+  @media (max-width: 1023px) { #writescan .frame--split { --ratio: 70%; } }
+  .device { position: absolute; left: 50%; top: 48px; width: 280px; height: 570px; margin-left: -140px; padding: 8px;
+            border-radius: 32px; background: linear-gradient(155deg, #3a3a3a, #121212 32%, #0b0b0b 70%, #262626); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .35); }
+  .device > .ui { width: 100%; height: 100%; border-radius: 24px; border: 0; overflow: hidden; }
+  .device .ui-chat__body { flex: 1 1 auto; }
+  @media (max-width: 639px) { .device { top: 24px; } }
+
+  /* code review: the app window (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* the projects bento: one panel height for the group */
+  #projects .panel { --p-h: 336px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #projects .panel { --p-h: 280px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #projects .panel { --p-h: 440px; } }
+  @media (max-width: 639px) { #projects .panel { --p-h: 180px; } #projects .stage { --fade-h: 40px; } }
+
+  /* how a project runs: each step's picture is a screen on the lit ground */
+  .pc-ui { position: relative; background: var(--ground-bg); aspect-ratio: 4 / 3; }
+  [data-moment="pinned-chapters"].is-live .mo-pc__visual.pc-ui { aspect-ratio: auto; }
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual.pc-ui { min-height: 220px; max-height: 30svh; aspect-ratio: auto; }
+  @media (min-width: 640px) and (max-width: 1023px) { [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual.pc-ui { min-height: 180px; } }
+  /* a phone: the steps at rest take two whole screens */
+  @media (max-width: 639px) { main > section#process[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); } }
+
+  /* experience: four dated moments on one rail */
+  .rail { list-style: none; margin: 0; padding: 0; }
+  .rail > li { display: grid; align-content: start; }
+  .rail .panel { --p-h: 200px; height: var(--p-h); display: flex; align-items: center; justify-content: center; gap: var(--s-3); }
+  @media (min-width: 1024px) and (max-width: 1279px) { .rail .panel { --p-h: 140px; } }
+  @media (max-width: 639px) { .rail .panel { --p-h: 112px; } .rail .ic-tile--56 { --tile: 48px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #experience { --h: 2; } }
+  @media (max-width: 639px) { #experience { --hm: 2; } }
+  .rail .panel .ic-svg { width: 32px; height: 32px; color: var(--ground-ink); }
+  .rail__dot { position: relative; height: 8px; margin: var(--s-5) 0 var(--s-4); }
+  .rail__dot::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .rail__dot::after { content: ""; position: absolute; left: 16px; right: calc(-1 * var(--gutter, 24px)); top: 3.5px; height: 1px; background: var(--line-strong, var(--line)); }
+  .rail > li:last-child .rail__dot::after { display: none; }
+  .rail > li:last-child .rail__dot::before { background: var(--accent); }
+  .rail .t-card { margin: var(--s-2) 0 var(--s-2); }
+  .rail p { margin: 0; }
+  @media (max-width: 1023px) { .rail .rail__dot::after { display: none; } }
+  /* the statement: the flow it names, under the words */
+  #statement .flow { --p-h: 280px; margin-top: var(--s-6); background: var(--ground-bg); background-image: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #statement .flow { --p-h: 230px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #statement .flow { --p-h: 420px; } }
+  @media (max-width: 639px) { #statement .flow { --p-h: 260px; } }
+
+  /* the stack: a lower frame on a tablet; on a phone the words and the hub take a screen each */
+  #stack .frame--split { --ratio: 100%; }
+  @media (min-width: 640px) and (max-width: 1023px) { #stack .frame--split { --ratio: 50%; } }
+
+  /* the close: the name is whole, so nothing clips its letters' line box */
+  .close__word { overflow: clip visible; }
+
+  /* the bar on a phone: the first name only, the surname in the footer and the title */
+  @media (max-width: 639px) { .nav .nav__last { display: none; } }
+
+  /* a dark page: the lit grounds turn to deep olive, the accent lime */
+  html[data-ground] { --ground-bg: #161a13; --ground-surface: #20261b; --ground-ink: #eef2e6; --ground-muted: #a3aa96; --ground-accent: #dafa9c; }
+
+  /* the DNA helix: one fixed canvas behind every section; the hero's right column is left clear for it */
+  html { background: var(--bg); }
+  body { background: transparent; }
+  .dna-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+  .hero--split .hero__media.dna { background: transparent; border: 0; border-radius: 0; padding: 0; overflow: visible; }
+  /* the hero's words sit in the middle of the first screen, beside the tall helix */
+  @media (min-width: 1024px) { .hero--split .hero__text { align-self: center; } }
+  /* wide screens: the WriteScan frame shows the whole phone, and the timeline's panels grow, so neither
+     section leaves its lower half empty */
+  @media (min-width: 1280px) {
+    #writescan .frame--split { --ratio: 118%; }
+    .rail .panel { --p-h: 330px; }
+  }
+  /* icons on the dark page: light tiles, so each real logo shows in its own colours */
+  .rail .ic-tile { background: #f1f4ec; color: #161a13; }
+  .rail .panel .ic-tile .ic-svg { color: #161a13; }
+  .dg .dg-node.dg-node--tile, .dg .dg-node.dg-node--tile .dg-ic { background-color: #f1f4ec; color: #161a13; }
+  /* the helix stands much taller than its column, running off the top and bottom of the screen */
+  .dna-hero { position: absolute; left: 0; top: -55%; width: 100%; height: 210%; display: block; pointer-events: none; }
+  @media (max-width: 639px) { .dna-hero { top: -70%; height: 240%; } }
+  .dna-pause { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 44px; height: 44px; border-radius: 999px;
+               display: grid; place-items: center; background: #161616; color: var(--ink); border: 1px solid #2a2a2a; cursor: pointer;
+               transition: background .2s, transform .15s; }
+  .dna-pause:hover { background: #222; }
+  .dna-pause:active { transform: scale(.94); }
+  .dna-pause .i-play { display: none; }
+  .dna-pause[aria-pressed="true"] .i-play { display: block; }
+  .dna-pause[aria-pressed="true"] .i-pause { display: none; }
+  @media (max-width: 639px) { .dna-pause { bottom: 84px; right: 12px; } }
+  /* WriteScan: a lighter olive behind the black phone, so the phone stands out */
+  #writescan .frame--split { --ground-bg: #5d6a45; --ground-surface: #6c7a52; }
+  /* the closing band's button: the same lime button as the nav and the hero */
+  .footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+  /* a phone: the process steps' pictures and the timeline panels taller, so both sections fill their two screens */
+  @media (max-width: 639px) {
+    [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual.pc-ui { min-height: 320px; max-height: none; }
+    .rail .panel { --p-h: 170px; }
+  }
+  /* a phone: a square space under the words where the helix stands */
+  @media (max-width: 639px) { .hero--split .hero__media.dna { flex: 0 0 auto; width: 100%; height: 236px; } }
+</style>
+</head>
+<body>
+<!-- type: software (a full-stack software engineer's own site; site-kind software)
+     deal: hero split, nav nav-split (dealt nav-cards, re-dealt: no photographs for its cards), close close-word,
+     footer footer-statement, rhythm space, buttons arrow, mark stack, palette soot-pale-lime (dark, asked for by the client), type geist,
+     lit ground sand. Big scene: parts-lock-into-the-whole was dealt and is not used, because the brief asks for 3D
+     and a big scene is the page's one effect with no WebGL of its own; the effect is a page-wide DNA helix (dna.js), asked for by the client in place of the globe
+     (remote work from Sri Lanka, a global reach the brief states), live in the hero frame.
+     card ground: gradient-mesh (one card group, the four projects as a 2x2), still.
+     diagrams: lanes (#statement, phone to API to data) and a hub (#stack, the real tools on its spokes), both held
+     still and played on hover, the back third calm.
+     moments: liquid-type (#statement, its own one-screen section), pinned-chapters (#process, two screens).
+     beats: the DNA helix (hero, then behind every section), liquid-type (#statement), pinned-chapters (#process); calm sections between, the back
+     third calm. -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#review">Review</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+    </nav>
+    <a class="nav__logo" href="#top" aria-label="Sandun Rathnayake"><span class="mark" data-mark="stack" aria-hidden="true"></span><span class="nav__name">Sandun<span class="nav__last"> Rathnayake</span></span></a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:sandunbuddika09@gmail.com">Email Sandun</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: split; the right column is where the page-wide DNA helix (dna.js) stands tallest -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Open to remote work, UTC+5:30</p>
+        <h1 id="hero-h">Full-stack engineer for web and mobile apps</h1>
+        <p class="hero__lead">I build Jakarta EE back ends, REST APIs and React Native apps in TypeScript, and ship them end to end. Two years in, now leading projects at Lakmini International.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:sandunbuddika09@gmail.com">Email Sandun<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See the projects</a></div>
+      </div>
+      <div class="hero__media frame dna span-6 start-7" data-dna-anchor role="img" aria-label="A double helix of glowing dots turning slowly"></div>
+    </div></div>
+  </section>
+
+  <!-- APP-FRAME: the review queue beside the open diff, one window across the .wrap -->
+  <section class="section" id="review" aria-labelledby="review-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="review-h">Code review and mentoring</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">As project leader at Lakmini International I plan the work with stakeholders, review the team's pull requests on the Java EE API and help junior developers through their changes.</p>
+          <a class="link" href="#process">See how a project runs</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="A review queue of pull requests on the WriteScan API and app, beside an open diff of OcrService.java with a suggested change from Sandun" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Reviewing" data-done="Merged">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">writescan <i>/</i> <b>Pull requests</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Open<em>5</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Mine<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Waiting<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Merged</span>
+                <span class="ui-win__label">Repos</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>api</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>app</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Branch</span><span>Change</span><span>Status</span><span>Age</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JE</span><span class="ui-win__who">fix/ocr-timeout</span><span class="ui-win__sub">Time out slow OCR calls · +18 −5</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RN</span><span class="ui-win__who">feat/scan-crop</span><span class="ui-win__sub">Crop the page before OCR · +64 −12</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JE</span><span class="ui-win__who">feat/doc-share</span><span class="ui-win__sub">Share a document by link · +120 −9</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">31m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RN</span><span class="ui-win__who">fix/chat-scroll</span><span class="ui-win__sub">Keep the chat on the last answer · +7 −3</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JE</span><span class="ui-win__who">chore/hibernate</span><span class="ui-win__sub">Map documents with JPA · +88 −91</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RN</span><span class="ui-win__who">feat/dark-reader</span><span class="ui-win__sub">Dark theme for the reader · +210 −34</span><span class="ui-win__st is-done" data-st>Merged</span><span class="ui-win__age">3h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JE</span><span class="ui-win__who">fix/upload-size</span><span class="ui-win__sub">Reject uploads over 20 MB · +11 −2</span><span class="ui-win__st is-done" data-st>Merged</span><span class="ui-win__age">5h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JE</span><span class="ui-win__who">feat/answer-pages</span><span class="ui-win__sub">Cite the page in each answer · +56 −14</span><span class="ui-win__st is-done" data-st>Merged</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RN</span><span class="ui-win__who">fix/camera-ask</span><span class="ui-win__sub">Ask for camera access once · +9 −6</span><span class="ui-win__st is-done" data-st>Merged</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JE</span><span class="ui-win__who">test/auth-filter</span><span class="ui-win__sub">Tests for the auth filter · +73 −0</span><span class="ui-win__st is-done" data-st>Merged</span><span class="ui-win__age">2d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-diff" data-ui="diff-review">
+            <div class="ui-diff__head">
+              <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+              <span class="ui-diff__tool" aria-hidden="true"><img data-icon="java" src="assets/icons/java.svg" alt=""></span>
+              <span class="ui-diff__repo">writescan/api</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+              <span class="ui-diff__path"><span class="ui-diff__dir">ocr/</span><b>OcrService.java</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+3</span><span class="ui-diff__now">+4</span></b><b class="is-del"><span class="ui-diff__was">&minus;2</span><span class="ui-diff__now">&minus;3</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
+            </div>
+            <div class="ui-diff__hunk"><span>@@ -38,10 +38,11 @@</span> <em class="ui-diff__sig">public Text read(Scan scan) {</em></div>
+            <div class="ui-diff__lines">
+              <div class="ui-diff__ln"><i>38</i><i>38</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>OcrConfig cfg = config.<span class="f">ocr</span>();</span></div>
+              <div class="ui-diff__ln is-del"><i>39</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <mark class="ui-diff__w"><span class="n">3</span></mark>; i++) {</span></div>
+              <div class="ui-diff__ln is-add"><i></i><i>39</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <mark class="ui-diff__w">cfg.<span class="f">retries</span>()</mark>; i++) {</span></div>
+              <div class="ui-diff__ln is-target" data-diff-target><i>40</i><i>40</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>Text text = client.<span class="f">read</span>(scan, <mark class="ui-diff__w"><span class="n">8000</span></mark>);</span></div>
+              <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>40</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>Text text = client.<span class="f">read</span>(scan, <mark class="ui-diff__w">cfg.<span class="f">timeoutMs</span>()</mark>);</span></div></div>
+              <div class="ui-diff__thread">
+                <div class="ui-diff__by">
+                  <span class="ui-avatar" data-tone="3">SR</span>
+                  <span class="ui-diff__name">Sandun Rathnayake</span>
+                  <span class="ui-diff__time">2m</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-diff__act" data-diff-act>
+                    <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply suggestion</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                    <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
+                  </span>
+                </div>
+                <div class="ui-diff__msg">Read the timeout from <code>cfg</code> too, like the loop.</div>
+              </div>
+              <div class="ui-diff__ln"><i>41</i><i>41</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">if</span> (text != <span class="k">null</span>) <span class="k">return</span> text;</span></div>
+              <div class="ui-diff__ln is-del"><i>42</i><i></i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>Thread.<span class="f">sleep</span>(<mark class="ui-diff__w"><span class="n">1000</span></mark>);</span></div>
+              <div class="ui-diff__ln is-add"><i></i><i>42</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>Thread.<span class="f">sleep</span>(<mark class="ui-diff__w"><span class="f">backoff</span>(i, cfg.<span class="f">baseMs</span>())</mark>);</span></div>
+              <div class="ui-diff__ln is-add"><i></i><i>43</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>log.<span class="f">warn</span>(<span class="s">"ocr retry {}"</span>, scan.<span class="f">id</span>());</span></div>
+              <div class="ui-diff__ln"><i>43</i><i>44</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>}</span></div>
+              <div class="ui-diff__ln"><i>44</i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">throw new</span> <span class="f">OcrException</span>(scan.<span class="f">id</span>());</span></div>
+              <div class="ui-diff__ln"><i>45</i><i>46</i><span class="ui-diff__code" data-i="0">}</span></div>
+              <div class="ui-diff__ln"><i>46</i><i>47</i><span class="ui-diff__code" data-i="0"></span></div>
+              <div class="ui-diff__ln"><i>47</i><i>48</i><span class="ui-diff__code" data-i="0"><span class="k">private long</span> <span class="f">backoff</span>(<span class="k">int</span> i, <span class="k">long</span> base) {</span></div>
+              <div class="ui-diff__ln"><i>48</i><i>49</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> base * (<span class="n">1L</span> &lt;&lt; i);</span></div>
+              <div class="ui-diff__ln"><i>49</i><i>50</i><span class="ui-diff__code" data-i="0">}</span></div>
+              <div class="ui-diff__ln"><i>50</i><i>51</i><span class="ui-diff__code" data-i="0"></span></div>
+              <div class="ui-diff__ln"><i>51</i><i>52</i><span class="ui-diff__code" data-i="0"><span class="k">public</span> Text <span class="f">readAll</span>(List&lt;Scan&gt; pages) {</span></div>
+              <div class="ui-diff__ln"><i>52</i><i>53</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>StringBuilder out = <span class="k">new</span> <span class="f">StringBuilder</span>();</span></div>
+              <div class="ui-diff__ln"><i>53</i><i>54</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">for</span> (Scan page : pages) {</span></div>
+              <div class="ui-diff__ln"><i>54</i><i>55</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span>out.<span class="f">append</span>(<span class="f">read</span>(page).<span class="f">value</span>());</span></div>
+              <div class="ui-diff__ln"><i>55</i><i>56</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>}</span></div>
+              <div class="ui-diff__ln"><i>56</i><i>57</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return new</span> <span class="f">Text</span>(out.<span class="f">toString</span>());</span></div>
+              <div class="ui-diff__ln"><i>57</i><i>58</i><span class="ui-diff__code" data-i="0">}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT-TEXT-LEFT: WriteScan, the phone on the lit ground -->
+  <section class="section" id="writescan" aria-labelledby="writescan-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="writescan-h">WriteScan reads and explains documents</h2>
+          <p class="t-lead">Point the phone at a page. OCR pulls out the text, the OpenAI API analyses it, and you ask it questions in a chat.</p>
+          <div class="stack-2">
+            <p>Android and iOS, built at Lakmini International in 2024</p>
+            <p>A Java EE and MySQL REST API for users and documents</p>
+            <p>Camera scans, uploads and answers in real time</p>
+          </div>
+          <a class="link" href="#projects">See the other projects</a>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="stage stage--fade-b">
+            <div class="device" role="img" aria-label="WriteScan on a phone: a question about a scanned lease and its answer with the page it came from" data-ui-loop>
+              <div class="ui ui-panel ui-chat" data-ui="chat">
+                <div class="ui-head">
+                  <span class="ui-agent" aria-hidden="true"></span>
+                  <div class="ui-title">Lease, 4 pages</div>
+                  <span class="ui-chat__online">Scanned</span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-chat__body">
+                  <div class="ui-chat__day">Today, 10:12</div>
+                  <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">How much notice do I give to leave?</span></div>
+                  <div class="ui-msg ui-msg--bot" data-chat-a>
+                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                    <span class="ui-msg__col">
+                      <span class="ui-chat__answer">Two months, in writing. The lease says notice runs from <b>the first day of the next month</b>.</span>
+                      <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Page 3, clause 9</span></span>
+                    </span>
+                  </div>
+                  <div class="ui-msg ui-msg--me"><span class="ui-msg__text">And the deposit?</span></div>
+                </div>
+                <div class="ui-chat__input"><span class="ui-chat__ph">Ask about this document</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT: liquid-type, its own one-screen section -->
+  <section class="section statement" id="statement" aria-labelledby="statement-h">
+    <div class="wrap">
+      <div class="section-head" data-moment="liquid-type" data-moment-opts='{"strength": 1}' style="max-width: none">
+        <h2 class="mo-lt__type" id="statement-h">Full stack, database to phone</h2>
+        <p class="t-lead measure">Both halves of a product: Jakarta EE services, REST and WebSocket APIs and MySQL on one side, React and React Native in TypeScript on the other.</p>
+      </div>
+      <div class="panel flow"><div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","alt":"A React Native app calls a Jakarta EE REST API, which reads and writes MySQL, asks the OpenAI API and runs on AWS.","input":{"label":"App","icon":"react"},"core":{"label":"REST API","icon":"java","meta":"Jakarta EE"},"lanes":[{"label":"MySQL","icon":"mysql"},{"label":"OpenAI","icon":"openai"},{"label":"AWS","icon":"aws"}]}'></div></div>
+    </div>
+  </section>
+
+  <!-- BENTO: five projects, two screens (.g2); the card ground gradient-mesh, still; the wide card loops -->
+  <section class="section g2" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">Four more projects. <span class="muted">Web and mobile, built from 2023 to 2024.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>An online shop on Java EE</h3>
+            <p>Registration, listings, cart and orders, with Hibernate, MySQL and secure sign-in. Java Institute, 2024.</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="21" data-fx-params='{"drift":0}' data-fx-palette='{"bg":"#141a10","surface":"#1f2819","ink":"#eef2e6","accent":"#b9e07a"}'>
+              <div class="stage stage--fade-br"><div class="at-corner" style="--ax:40px;--ay:48px" data-ui-loop>
+                <div class="ui ui-panel ui-win" data-ui="window" data-open="Paid" data-work="Packing" data-done="Shipped">
+                  <div class="ui-win__bar">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-win__crumb">Shop admin <i>/</i> <b>Orders</b></span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+                  </div>
+                  <div class="ui-win__body">
+                    <nav class="ui-win__side" aria-hidden="true">
+                      <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Orders<em>12</em></span>
+                      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 5.5h10v8H3z"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>Products</span>
+                      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Customers</span>
+                      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v7h-11z"/><path d="M2.5 7h11"/></svg>Payments</span>
+                    </nav>
+                    <div class="ui-win__main">
+                      <div class="ui-win__cols" aria-hidden="true"><span>Order</span><span>Items</span><span>Status</span><span>Age</span></div>
+                      <ul class="ui-win__rows">
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">48</span><span class="ui-win__who">Order 1048</span><span class="ui-win__sub">2 items · LKR 8,450</span><span class="ui-win__st" data-st>Paid</span><span class="ui-win__age">2m</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">47</span><span class="ui-win__who">Order 1047</span><span class="ui-win__sub">1 item · LKR 2,190</span><span class="ui-win__st" data-st>Paid</span><span class="ui-win__age">9m</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">46</span><span class="ui-win__who">Order 1046</span><span class="ui-win__sub">4 items · LKR 15,600</span><span class="ui-win__st is-you" data-st>Packing</span><span class="ui-win__age">20m</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">45</span><span class="ui-win__who">Order 1045</span><span class="ui-win__sub">3 items · LKR 6,320</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">1h</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">44</span><span class="ui-win__who">Order 1044</span><span class="ui-win__sub">1 item · LKR 990</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">2h</span></li>
+                        <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">43</span><span class="ui-win__who">Order 1043</span><span class="ui-win__sub">2 items · LKR 4,780</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">3h</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>A real-time chat in React Native</h3>
+            <p>TypeScript over WebSocket, with push alerts and delivery ticks on every message. 2024.</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="34" data-fx-params='{"drift":0}' data-fx-palette='{"bg":"#0f1715","surface":"#18231f","ink":"#e6efec","accent":"#6fc2a6"}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:24px;--ay:40px;--ay-sm:24px">
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Study group</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Is the lab moved to Friday?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col"><span class="ui-chat__answer">Yes, Friday at <b>2 pm</b>, same room.</span></span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Cargo tracking on Java EE</h3>
+          <p>Shipments found by ID, with EJB handling the data, sessions and transactions. 2023.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="47" data-fx-params='{"drift":0}' data-fx-palette='{"bg":"#171712","surface":"#22231a","ink":"#efeee4","accent":"#d6c76d"}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:24px;--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-search" data-ui="search">
+                <div class="ui-search__field">
+                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  <span class="ui-search__q"><span data-search-q>CT-40218</span><i class="ui-search__caret"></i></span>
+                  <kbd class="ui-search__kbd">Enter</kbd>
+                </div>
+                <div class="ui-search__group">Shipments</div>
+                <ul class="ui-search__list" data-search-list>
+                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2 5.5 8 2.5l6 3v5l-6 3-6-3z"/><path d="M2 5.5 8 8.5l6-3M8 8.5v5"/></svg></span><span class="ui-search__t"><b>CT-40218</b>, Colombo to Dubai</span><span class="ui-search__m">In transit</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2 5.5 8 2.5l6 3v5l-6 3-6-3z"/><path d="M2 5.5 8 8.5l6-3M8 8.5v5"/></svg></span><span class="ui-search__t"><b>CT-4021</b>7, Colombo to Chennai</span><span class="ui-search__m">Delivered</span></li>
+                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2 5.5 8 2.5l6 3v5l-6 3-6-3z"/><path d="M2 5.5 8 8.5l6-3M8 8.5v5"/></svg></span><span class="ui-search__t"><b>CT-4021</b>9, Galle to Singapore</span><span class="ui-search__m">At port</span></li>
+                </ul>
+                <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>A food waste app for Android</h3>
+          <p>Shops discount stock that is close to its date, on a Java EE API. 2024.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="58" data-fx-params='{"drift":0}' data-fx-palette='{"bg":"#141a10","surface":"#1f2819","ink":"#eef2e6","accent":"#dafa9c"}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Bread loaves, 40% off<time>now</time></span><span class="ui-note__body">Best before today, 12 left</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Reserve</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Yoghurt cups reserved<time>6m</time></span><span class="ui-note__body">Collect before 8 pm</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Bananas added<time>20m</time></span><span class="ui-note__body">2 kg at half price</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PINNED-CHAPTERS: how a project runs, three steps beside one frame -->
+  <section class="section" id="process" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="process-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="process-h">The process, from plan to release</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Plan it with the stakeholders</h3>
+            <p>Agree the scope, model the data in UML and split the work into Scrum sprints the team can finish.</p>
+            <figure class="mo-pc__visual pc-ui" role="img" aria-label="A sprint plan for WriteScan with two of five tasks done">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:32px;--ay:40px;--ay-sm:24px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">WriteScan, sprint 4</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Agree scan limits with the client</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Model users and documents in UML</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Endpoint for document questions</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Chat screen in React Native</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Review and demo on Friday</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Build the API and the app</h3>
+            <p>Jakarta EE and MySQL behind a REST API, React Native in TypeScript on top, every change through code review.</p>
+            <figure class="mo-pc__visual pc-ui" role="img" aria-label="A terminal where the WriteScan API's tests pass">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:460px;--ax:32px;--ay:40px;--ay-sm:24px">
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-term__title">writescan/api</span>
+                    <span class="ui-meta">zsh</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                  </div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">writescan/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>gradle test</span></div>
+                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 files</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">AuthFilterTest.java</span><span class="ui-term__n">12 tests</span><span class="ui-term__t">310ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">DocumentResourceTest.java</span><span class="ui-term__n">24 tests</span><span class="ui-term__t">742ms</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">OcrServiceTest.java</span><span class="ui-term__n">17 tests</span><span class="ui-term__t">1.08s</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">QuestionServiceTest.java</span><span class="ui-term__n">9 tests</span><span class="ui-term__t">455ms</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Test files</span><span class="ui-term__val">4 passed</span><span class="ui-term__dim">(4)</span></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">62 passed</span><span class="ui-term__dim">(62)</span></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Build successful</b><span class="ui-term__dim">in 3.12s</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Ship the apps, then improve them</h3>
+            <p>Release to Android and iOS, then debug, optimise and refactor the parts that users find slow.</p>
+            <figure class="mo-pc__visual pc-ui" role="img" aria-label="A release pipeline for the WriteScan API: checkout, build and test done, deploy running">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:32px;--ay:40px;--ay-sm:24px">
+                <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+                  <div class="ui-pipe__head">
+                    <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+                    <span class="ui-pipe__repo">writescan/api</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>1m 48s</span></span>
+                    <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Released">Running</span>
+                  </div>
+                  <div class="ui-pipe__commit">
+                    <span class="ui-avatar" data-tone="3">SR</span>
+                    <span class="ui-pipe__msg">Time out slow OCR calls</span>
+                    <code class="ui-pipe__sha">7c2e91a</code>
+                    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Re-run">Cancel</button>
+                  </div>
+                  <ol class="ui-pipe__steps">
+                    <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="git" src="assets/icons/git.svg" alt=""></span><span class="ui-pipe__nm">Checkout</span></span><code class="ui-pipe__cmd">git fetch</code><span class="ui-pipe__time" data-time>3s</span><span class="ui-pipe__bar"><i></i></span></li>
+                    <li class="ui-pipe__step is-done" data-step="build"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="gradle" src="assets/icons/gradle.svg" alt=""></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">gradle build</code><span class="ui-pipe__time" data-time>41s</span><span class="ui-pipe__bar"><i></i></span></li>
+                    <li class="ui-pipe__step is-run" data-step="test" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="java" src="assets/icons/java.svg" alt=""></span><span class="ui-pipe__nm">Test</span></span><code class="ui-pipe__cmd">gradle test</code><span class="ui-pipe__time" data-time="38s">22s</span><span class="ui-pipe__bar"><i></i></span></li>
+                    <li class="ui-pipe__step" data-step="deploy"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="tomcat" src="assets/icons/tomcat.svg" alt=""></span><span class="ui-pipe__nm">Deploy</span></span><code class="ui-pipe__cmd">deploy api.war</code><span class="ui-pipe__time" data-time="26s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                  </ol>
+                  <div class="ui-pipe__log" aria-hidden="true">
+                    <span class="ui-pipe__line" data-step="checkout"><b>$</b>git fetch origin main</span>
+                    <span class="ui-pipe__line" data-step="build"><b>$</b>gradle build</span>
+                    <span class="ui-pipe__line is-on" data-step="test"><b>$</b>gradle test</span>
+                    <span class="ui-pipe__line is-on" data-step="test">OcrServiceTest: 17 passed</span>
+                    <span class="ui-pipe__line" data-step="deploy"><b>$</b>deploy build/libs/api.war</span>
+                  </div>
+                </div>
+              </div></div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- SPLIT-TEXT-LEFT: the stack in words, a hub of the real tools beside it -->
+  <section class="section g2m" id="stack" aria-labelledby="stack-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-5">
+        <h2 id="stack-h">The stack I build with</h2>
+        <ul class="rows">
+          <li><span class="rows__name">Back end</span><p>Java, Jakarta EE, EJB, Hibernate and JPA, REST, WebSocket, PHP, Python</p></li>
+          <li><span class="rows__name">Apps</span><p>TypeScript, React Native, Tailwind CSS, Three.js</p></li>
+          <li><span class="rows__name">Data</span><p>MySQL, PostgreSQL, MongoDB, SQLite, Firebase</p></li>
+          <li><span class="rows__name">Servers and builds</span><p>AWS, Nginx, Tomcat, Payara, GlassFish, Maven, Gradle, Git</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--split frame--lit span-6 start-7">
+        <div class="dg" data-dg-still data-diagram='{"layout":"hub","shape":"radial","alt":"The full stack in four parts: Java and Hibernate on the back end, React Native and Android for apps, MySQL and Firebase for data, AWS and the OpenAI API in the cloud.","center":{"label":"Full stack","icon":"ui:layers"},"spokes":[{"label":"Back end","children":[{"label":"Java","icon":"java"},{"label":"Hibernate","icon":"hibernate"}]},{"label":"Apps","children":[{"label":"React Native","icon":"react"},{"label":"Android","icon":"android"}]},{"label":"Data","children":[{"label":"MySQL","icon":"mysql"},{"label":"Firebase","icon":"firebase"}]},{"label":"Cloud","children":[{"label":"AWS","icon":"aws"},{"label":"OpenAI API","icon":"openai"}]}]}'></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE-RAIL: experience and education, four dated moments -->
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <h2 id="experience-h">Engineering experience and education</h2>
+        <a class="link" href="https://linkedin.com/in/sandun09">See LinkedIn</a>
+      </div>
+      <ol class="grid rail">
+        <li class="span-3">
+          <div class="panel"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-tall" data-icon="java" src="assets/icons/java.svg" alt="" width="30" height="40"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" data-icon="mysql" src="assets/icons/mysql.svg" alt="" width="40" height="39"></span></div>
+          <span class="rail__dot" aria-hidden="true"></span>
+          <p class="t-label muted">2023</p>
+          <h3 class="t-card">First Java systems</h3>
+          <p>A hospital system in Java Swing, with role-based access for its staff.</p>
+        </li>
+        <li class="span-3">
+          <div class="panel"><span class="ic-tile ic-tile--56"><svg class="ic ic-svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span></div>
+          <span class="rail__dot" aria-hidden="true"></span>
+          <p class="t-label muted">Sep 2023 to Sep 2024</p>
+          <h3 class="t-card">Software engineering degree</h3>
+          <p>BSc (Hons), Birmingham City University, UK, and a diploma from the Java Institute.</p>
+        </li>
+        <li class="span-3">
+          <div class="panel"><span class="ic-tile ic-tile--56"><img class="ic ic-40" data-icon="react" src="assets/icons/react.svg" alt="" width="40" height="36"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" data-icon="typescript" src="assets/icons/typescript.svg" alt="" width="40" height="40"></span></div>
+          <span class="rail__dot" aria-hidden="true"></span>
+          <p class="t-label muted">Sep 2024</p>
+          <h3 class="t-card">Joined Lakmini International</h3>
+          <p>Full-stack engineer on Java EE APIs and mobile apps.</p>
+        </li>
+        <li class="span-3">
+          <div class="panel"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" data-icon="android" src="assets/icons/android.svg" alt="" width="40" height="23"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-ink" data-icon="apple" src="assets/icons/apple.svg" alt="" width="33" height="40"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-ink" data-icon="openai" src="assets/icons/openai.svg" alt="" width="39" height="40"></span></div>
+          <span class="rail__dot" aria-hidden="true"></span>
+          <p class="t-label muted">Now</p>
+          <h3 class="t-card">Leading WriteScan</h3>
+          <p>Project leader, mentoring the junior developers on the team.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+<button class="dna-pause" type="button" data-dna-pause aria-label="Pause animation" aria-pressed="false"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></button>
+</main>
+
+<footer class="footer closing footer--statement g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Email Sandun about your product</h2><p class="t-lead">Open to remote work from Piliyandala, Sri Lanka, at UTC+5:30.</p></div>
+        <a class="btn btn--primary" href="mailto:sandunbuddika09@gmail.com">Email Sandun<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Sandun</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Sandun Rathnayake</a>
+          <p class="footer__lede">Full-stack software engineer for Java EE back ends and React Native apps.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#review">Code review</a></li><li><a href="#writescan">WriteScan</a></li><li><a href="#projects">Projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#process">Process</a></li><li><a href="#stack">Stack</a></li><li><a href="#experience">Experience</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Profiles</h3><ul><li><a href="https://github.com/SandunBuddhika">GitHub</a></li><li><a href="https://linkedin.com/in/sandun09">LinkedIn</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:sandunbuddika09@gmail.com">Email</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Sandun Rathnayake</span>
+        <span class="t-small">Product names and logos are trademarks of their owners</span>
+        <div class="socials">
+          <a href="https://github.com/SandunBuddhika" aria-label="GitHub"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="https://linkedin.com/in/sandun09" aria-label="LinkedIn"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="dna.js?v=20261216a" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

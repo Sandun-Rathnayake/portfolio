@@ -1,0 +1,12 @@
+# checker tools and their Chrome profile
+.taste-skill/
+# local backups and test screenshots
+backups/
+shots/
+# editor and app settings
+.claude/
+node_modules/
+.env
+.DS_Store
+dist/
+build/
